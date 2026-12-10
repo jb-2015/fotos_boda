@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6f1">
+
+  <title>Administración | Juan y Nadia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+  <main class="contenedor">
+
+    <header class="encabezado">
+      <span class="sobrelinea">PANEL PRIVADO</span>
+      <h1>Juan <span>&</span> Nadia</h1>
+      <p>Administración de fotografías</p>
+    </header>
+
+    <section id="login" class="tarjeta login">
+      <h2>Bienvenido</h2>
+      <p>Ingresá tu contraseña para administrar los recuerdos.</p>
+
+      <form id="form-login">
+        <label for="password">Contraseña de administrador</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Ingresá tu contraseña"
+          required
+        >
+
+        <button type="submit">Ingresar</button>
+      </form>
+
+      <p id="mensaje-login" role="status"></p>
+    </section>
+
+    <section id="panel" hidden>
+
+      <div class="barra-panel">
+        <div>
+          <h2>Fotografías</h2>
+          <p>Revisá y administrá los recuerdos del evento.</p>
+        </div>
+
+        <button id="btn-logout" class="boton-secundario">
+          Cerrar sesión
+        </button>
+      </div>
+
+      <div class="estadisticas">
+        <div class="estadistica">
+          <span id="total-fotos">0</span>
+          <small>Total</small>
+        </div>
+
+        <div class="estadistica">
+          <span id="total-pendientes">0</span>
+          <small>Pendientes</small>
+        </div>
+
+        <div class="estadistica">
+          <span id="total-aprobadas">0</span>
+          <small>Aprobadas</small>
+        </div>
+
+        <div class="estadistica">
+          <span id="total-rechazadas">0</span>
+          <small>Rechazadas</small>
+        </div>
+      </div>
+
+      <nav class="filtros">
+        <button class="filtro activo" data-estado="todas">Todas</button>
+        <button class="filtro" data-estado="pendiente">Pendientes</button>
+        <button class="filtro" data-estado="aprobada">Aprobadas</button>
+        <button class="filtro" data-estado="rechazada">Rechazadas</button>
+      </nav>
+
+      <p id="mensaje-panel" role="status"></p>
+
+      <div id="galeria-admin" class="galeria-admin"></div>
+
+    </section>
+
+    <footer>
+      <span>Con cariño</span>
+      <strong>Juan & Nadia</strong>
+      <span>11 · 12 · 2026</span>
+    </footer>
+
+  </main>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -131,6 +131,257 @@ app.post('/api/admin/logout', protegerAdmin, (req, res) => {
   });
 });
 
+
+// ==========================================
+// ADMINISTRACIÓN DE FOTOGRAFÍAS
+// ==========================================
+
+// LISTAR FOTOGRAFÍAS
+app.get('/api/admin/fotos', protegerAdmin, async (req, res) => {
+  try {
+    const { estado } = req.query;
+
+    const estadosPermitidos = [
+      'pendiente',
+      'aprobada',
+      'rechazada'
+    ];
+
+    if (estado && !estadosPermitidos.includes(estado)) {
+      return res.status(400).json({
+        ok: false,
+        mensaje: 'Estado no válido.'
+      });
+    }
+
+    let fotos;
+
+    if (estado) {
+      fotos = await sql`
+        SELECT
+          id,
+          nombre_invitado,
+          url_foto,
+          public_id_cloudinary,
+          estado,
+          fecha_subida
+        FROM fotos_evento
+        WHERE estado = ${estado}
+        ORDER BY fecha_subida DESC
+      `;
+    } else {
+      fotos = await sql`
+        SELECT
+          id,
+          nombre_invitado,
+          url_foto,
+          public_id_cloudinary,
+          estado,
+          fecha_subida
+        FROM fotos_evento
+        ORDER BY fecha_subida DESC
+      `;
+    }
+
+    res.json({
+      ok: true,
+      cantidad: fotos.length,
+      fotos
+    });
+
+  } catch (error) {
+    console.error('Error al listar fotografías:', error);
+
+    res.status(500).json({
+      ok: false,
+      mensaje: 'No se pudieron obtener las fotografías.'
+    });
+  }
+});
+
+
+// CAMBIAR ESTADO DE UNA FOTOGRAFÍA
+app.patch(
+  '/api/admin/fotos/:id/estado',
+  protegerAdmin,
+  async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { estado } = req.body;
+
+      const uuidValido =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+      if (!uuidValido.test(id)) {
+        return res.status(400).json({
+          ok: false,
+          mensaje: 'Identificador de fotografía no válido.'
+        });
+      }
+
+      const estadosPermitidos = [
+        'pendiente',
+        'aprobada',
+        'rechazada'
+      ];
+
+      if (!estadosPermitidos.includes(estado)) {
+        return res.status(400).json({
+          ok: false,
+          mensaje: 'Estado no válido.'
+        });
+      }
+
+      const resultado = await sql`
+        UPDATE fotos_evento
+        SET estado = ${estado}
+        WHERE id = ${id}
+        RETURNING
+          id,
+          nombre_invitado,
+          estado,
+          fecha_subida
+      `;
+
+      if (resultado.length === 0) {
+        return res.status(404).json({
+          ok: false,
+          mensaje: 'No se encontró la fotografía.'
+        });
+      }
+
+      res.json({
+        ok: true,
+        mensaje: 'Estado actualizado correctamente.',
+        foto: resultado[0]
+      });
+
+    } catch (error) {
+      console.error('Error al cambiar estado:', error);
+
+      res.status(500).json({
+        ok: false,
+        mensaje: 'No se pudo actualizar el estado.'
+      });
+    }
+  }
+);
+
+
+// ==========================================
+// ELIMINAR FOTOGRAFÍA
+// ==========================================
+
+app.delete(
+  '/api/admin/fotos/:id',
+  protegerAdmin,
+  async (req, res) => {
+    try {
+      const { id } = req.params;
+
+      const uuidValido =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+      if (!uuidValido.test(id)) {
+        return res.status(400).json({
+          ok: false,
+          mensaje: 'Identificador de fotografía no válido.'
+        });
+      }
+
+      // Buscar la fotografía en Neon
+      const fotos = await sql`
+        SELECT id, public_id_cloudinary
+        FROM fotos_evento
+        WHERE id = ${id}
+      `;
+
+      if (fotos.length === 0) {
+        return res.status(404).json({
+          ok: false,
+          mensaje: 'No se encontró la fotografía.'
+        });
+      }
+
+      const publicId = fotos[0].public_id_cloudinary;
+
+      // Eliminar primero la imagen de Cloudinary
+      const resultado = await cloudinary.uploader.destroy(publicId);
+
+      // Si Cloudinary informa otro resultado, no borrar el registro.
+      if (!['ok', 'not found'].includes(resultado.result)) {
+        console.error('Respuesta inesperada de Cloudinary:', resultado);
+
+        return res.status(502).json({
+          ok: false,
+          mensaje: 'Cloudinary no confirmó la eliminación. El registro se conservó.'
+        });
+      }
+
+      // Eliminar el registro de Neon
+      await sql`
+        DELETE FROM fotos_evento
+        WHERE id = ${id}
+      `;
+
+      res.json({
+        ok: true,
+        mensaje: 'Fotografía eliminada correctamente.'
+      });
+
+    } catch (error) {
+      console.error('Error al eliminar fotografía:', error);
+
+      res.status(500).json({
+        ok: false,
+        mensaje: 'No se pudo completar la eliminación.'
+      });
+    }
+  }
+);
+
+
+
+// ==========================================
+// GALERÍA PÚBLICA
+// ==========================================
+
+app.get('/api/galeria', async (req, res) => {
+  try {
+    const fotos = await sql`
+      SELECT
+        id,
+        nombre_invitado,
+        url_foto,
+        fecha_subida
+      FROM fotos_evento
+      WHERE estado = 'aprobada'
+      ORDER BY fecha_subida DESC
+    `;
+
+    res.json({
+      ok: true,
+      cantidad: fotos.length,
+      fotos
+    });
+
+  } catch (error) {
+    console.error('Error al cargar galería pública:', error);
+
+    res.status(500).json({
+      ok: false,
+      mensaje: 'No se pudo cargar la galería.'
+    });
+  }
+});
+
+// Página de galería
+app.get('/galeria', (req, res) => {
+  res.sendFile('galeria.html', { root: 'public' });
+});
+
+
+
 app.get('/api/estado', async (req, res) => {
   try {
     const resultado = await sql`
@@ -265,6 +516,13 @@ app.post(
     }
   }
 );
+
+
+
+app.get('/admin', (req, res) => {
+  res.sendFile('admin.html', { root: 'public' });
+});
+
 
 app.listen(PORT, () => {
   console.log(`Servidor iniciado en http://localhost:${PORT}`);

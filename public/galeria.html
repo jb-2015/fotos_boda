@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6f1">
+
+  <title>Nuestros recuerdos | Juan y Nadia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/galeria.css">
+</head>
+
+<body>
+
+  <main class="pagina">
+
+    <header class="encabezado">
+      <span class="sobrelinea">NUESTRO DÍA ESPECIAL</span>
+
+      <h1>Juan <span>&</span> Nadia</h1>
+
+      <div class="separador">
+        <span></span>
+        <b>♡</b>
+        <span></span>
+      </div>
+
+      <h2>Nuestros recuerdos</h2>
+
+      <p>
+        Cada fotografía guarda un momento especial.
+        Gracias por ser parte de nuestra historia.
+      </p>
+    </header>
+
+    <section class="contenido">
+
+      <div class="titulo-galeria">
+        <div>
+          <strong>Momentos compartidos</strong>
+          <span id="cantidad-fotos">Cargando fotografías...</span>
+        </div>
+
+        <span class="icono-corazon">♡</span>
+      </div>
+
+      <div id="galeria" class="galeria"></div>
+
+      <p id="mensaje" role="status"></p>
+
+
+<!-- VISOR DE FOTOGRAFÍAS -->
+<div id="visor" class="visor" aria-hidden="true">
+
+  <button id="cerrar-visor" class="cerrar-visor"
+    type="button" aria-label="Cerrar">×</button>
+
+  <button id="foto-anterior" class="navegacion anterior"
+    type="button" aria-label="Fotografía anterior">‹</button>
+
+  <div class="visor-contenido">
+    <img id="imagen-ampliada" src="" alt="Fotografía ampliada">
+    <span id="contador-fotos"></span>
+  </div>
+
+  <button id="foto-siguiente" class="navegacion siguiente"
+    type="button" aria-label="Fotografía siguiente">›</button>
+
+</div>
+
+
+    </section>
+
+    <footer>
+      <span>Con cariño</span>
+      <strong>Juan & Nadia</strong>
+      <span>11 · 12 · 2026</span>
+    </footer>
+
+  </main>
+
+  <script src="/js/galeria.js"></script>
+</body>
+</html>
