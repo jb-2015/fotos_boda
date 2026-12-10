@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6f1">
+
+  <title>Nuestros recuerdos | Juan y Nadia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+
+  <main class="pagina">
+
+    <header class="encabezado">
+      <span class="sobrelinea">NUESTRO DÍA ESPECIAL</span>
+
+      <h1>Juan <span>&</span> Nadia</h1>
+
+      <div class="separador">
+        <span></span>
+        <span class="corazon">♡</span>
+        <span></span>
+      </div>
+
+      <p class="bienvenida">
+        Un día lleno de momentos especiales merece
+        recuerdos que duren para siempre.
+      </p>
+    </header>
+
+    <section class="tarjeta">
+
+      <div class="icono-camara">♡</div>
+
+      <h2>Compartí tus recuerdos</h2>
+
+      <p class="descripcion">
+        Queremos ver nuestro día a través de tus ojos.
+        Elegí tus fotos favoritas y compartilas con nosotros.
+      </p>
+
+      <form id="formulario-fotos">
+
+        <div class="campo">
+          <label for="nombre">¿Cómo te llamás?</label>
+
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            placeholder="Escribí tu nombre"
+            maxlength="100"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label>Tus fotografías</label>
+
+          <label for="fotos" class="zona-subida">
+            <span class="icono-subida">↑</span>
+            <strong>Elegir mis fotos</strong>
+            <span>Desde tu galería o cámara</span>
+            <small>Podés seleccionar varias imágenes</small>
+          </label>
+
+          <input
+            type="file"
+            id="fotos"
+            name="fotos"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            required
+            hidden
+          >
+        </div>
+
+        <div id="vista-previa"></div>
+
+        <button type="submit">
+          Compartir recuerdos <span>♡</span>
+        </button>
+
+      </form>
+
+      <p id="mensaje" role="status"></p>
+
+      <p class="privacidad">
+        Tus fotografías serán revisadas antes de aparecer
+        en nuestra galería.
+      </p>
+
+    </section>
+
+    <footer>
+      <span>Con cariño</span>
+      <strong>Juan & Nadia</strong>
+      <span>11 · 12 · 2026</span>
+    </footer>
+
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
