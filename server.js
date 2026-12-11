@@ -524,13 +524,13 @@ app.get('/admin', (req, res) => {
 });
 
 
-/*app.listen(PORT, () => {
+app.listen(PORT, () => {
   console.log(`Servidor iniciado en http://localhost:${PORT}`);
-});*/
-if (!process.env.VERCEL) {
+});
+/*if (!process.env.VERCEL) {
   app.listen(PORT, () => {
     console.log(`Servidor iniciado en http://localhost:${PORT}`);
   });
 }
 
-export default app;
+export default app;*/
